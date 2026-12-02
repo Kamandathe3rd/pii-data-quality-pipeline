@@ -1,0 +1,208 @@
+DATA QUALITY REPORT
+Source file: customers_raw.csv
+Generated:   2026-12-02 15:22:01
+Rows: 220   Columns: 10
+Missing columns: none
+Unexpected columns: none
+
+
+1. COMPLETENESS (missing values)
+================================
+                missing_count  missing_pct
+address                     5         2.27
+first_name                  4         1.82
+income                      4         1.82
+email                       4         1.82
+phone                       4         1.82
+customer_id                 0         0.00
+date_of_birth               0         0.00
+last_name                   0         0.00
+account_status              0         0.00
+created_date                0         0.00
+
+Total missing cells: 21
+Rows with at least one missing value: 21
+
+
+2. DATA TYPES (expected vs actual)
+==================================
+        column expected  actual    ok
+   customer_id  integer   int64  True
+    first_name   string     str  True
+     last_name   string     str  True
+         email   string     str  True
+         phone   string     str  True
+ date_of_birth     date     str False
+       address   string     str  True
+        income  numeric float64  True
+account_status   string     str  True
+  created_date     date     str False
+
+date_of_birth: 8 values are not valid YYYY-MM-DD dates
+['2024-02-30', 'March 25, 1972', '1990-13-05', 'November 10, 1970', '21-04-1964', '2024-02-30', '12/18/1995', '2024-02-30']
+
+created_date: 4 values are not valid YYYY-MM-DD dates
+['13/40/2026', '2026-02-30', 'not-a-date', '13/40/2026']
+
+
+3. FORMAT ISSUES (9 = digit, A = letter)
+========================================
+
+phone (standard: 999-999-9999)
+phone
+999-999-9999       208
+<missing>            4
+999-AAAA-AAA         2
+(999) 999-9999       2
+99999                1
+999.999.9999         1
++9-999-999-9999      1
+999-999-9999999      1
+Non-standard values: 8
+ customer_id           phone
+         139           12345
+         163    555-CALL-NOW
+         195    525.663.5455
+         197  (796) 800-5240
+         198    555-CALL-NOW
+         207  (515) 674-5341
+         210 +1-466-378-1509
+         215 000-000-0000000
+
+date_of_birth (standard: 9999-99-99)
+date_of_birth
+9999-99-99           216
+AAAAA 99, 9999         1
+AAAAAAAA 99, 9999      1
+99-99-9999             1
+99/99/9999             1
+Non-standard values: 4
+ customer_id     date_of_birth
+         150    March 25, 1972
+         157 November 10, 1970
+         180        21-04-1964
+         183        12/18/1995
+
+created_date (standard: 9999-99-99)
+created_date
+9999-99-99    217
+99/99/9999      2
+AAA-A-AAAA      1
+Non-standard values: 3
+ customer_id created_date
+         135   13/40/2026
+         212   not-a-date
+         216   13/40/2026
+
+
+4. UNIQUENESS (customer_id)
+===========================
+customer_id is unique: False
+Unique IDs: 216 of 220 rows
+Extra copies of an ID: 4
+Exactly duplicated rows: 0
+IDs that are zero or negative: 0
+
+Rows sharing an ID:
+ customer_id created_date account_status
+          31   2021-11-24      suspended
+          31   2019-10-18      suspended
+          57   2020-05-25      suspended
+          57   2024-12-27       inactive
+          61   2015-05-13         active
+          61   2021-09-27         active
+          64   2024-09-24         active
+          64   2025-03-23       inactive
+
+
+5. INVALID VALUES
+=================
+
+impossible date_of_birth: 4
+ customer_id date_of_birth
+         148    2024-02-30
+         152    1990-13-05
+         182    2024-02-30
+         187    2024-02-30
+
+impossible created_date: 4
+ customer_id created_date
+         135   13/40/2026
+         172   2026-02-30
+         212   not-a-date
+         216   13/40/2026
+
+age over 150: 4
+ customer_id date_of_birth
+         142    1838-02-28
+         151    1859-02-26
+         153    1839-02-06
+         154    1868-01-07
+
+date_of_birth in the future: 4
+ customer_id date_of_birth
+         176    2027-12-21
+         189    2034-07-25
+         204    2027-10-23
+         206    2035-10-28
+
+created_date in the future: 1
+ customer_id created_date
+         177   2026-12-03
+
+negative income: 4
+ customer_id    income
+         143 -15292.13
+         146 -27260.30
+         199  -7405.05
+         200 -48451.60
+
+income over 10,000,000: 4
+ customer_id      income
+         140 48585388.93
+         166 44036548.38
+         194 25849779.11
+         218 42946936.78
+
+
+6. CATEGORICAL VALIDITY (account_status)
+========================================
+Allowed: ['active', 'inactive', 'suspended']
+value        category
+ active      fixable      1
+ inactive    fixable      2
+ suspended   fixable      1
+ACTIVE       fixable      1
+ACTIVE-ish   invalid      1
+SUSPENDED    fixable      3
+active       valid       78
+closed       invalid      1
+inactive     valid       64
+suspended    valid       66
+unknown      invalid      2
+
+Total per category:
+category
+fixable      8
+invalid      4
+valid      208
+
+
+SUMMARY OF ISSUES
+=================
+                               issue  rows_affected
+            Rows with missing values             21
+        Columns with wrong data type              2
+           Non-standard phone format              8
+   Non-standard date_of_birth format              4
+    Non-standard created_date format              3
+Duplicate customer_id (extra copies)              4
+            impossible date_of_birth              4
+             impossible created_date              4
+                        age over 150              4
+         date_of_birth in the future              4
+          created_date in the future              1
+                     negative income              4
+              income over 10,000,000              4
+account_status fixable (case/spaces)              8
+              account_status invalid              4
