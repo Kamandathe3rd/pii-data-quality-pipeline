@@ -33,9 +33,13 @@ STANDARD_FORMATS = {
     "created_date": "9999-99-99",
 }
 
+# The standard date format, as a strptime format and as a regex
+DATE_FORMAT = "%Y-%m-%d"
+DATE_PATTERN = r"^\d{4}-\d{2}-\d{2}$"
+
 # Date formats we know how to read, tried in this order
 KNOWN_DATE_FORMATS = [
-    "%Y-%m-%d",  # 1992-02-22  (the standard)
+    DATE_FORMAT,  # 1992-02-22  (the standard)
     "%m/%d/%Y",  # 12/18/1995
     "%d-%m-%Y",  # 21-04-1964
     "%B %d, %Y",  # March 25, 1972
@@ -66,3 +70,8 @@ EMAIL_PATTERN = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
 # Regex for phones: the standard format, and any recognisable US phone style
 PHONE_STANDARD_PATTERN = r"^\d{3}-\d{3}-\d{4}$"
 PHONE_ANY_PATTERN = r"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$"
+
+# Validation rules for text columns (from the assignment's rules table)
+NAME_PATTERN = r"^[A-Za-z]+(?:['-][A-Za-z]+)*$"  # letters; inner ' or - allowed
+NAME_LENGTH = (2, 50)
+ADDRESS_LENGTH = (10, 200)

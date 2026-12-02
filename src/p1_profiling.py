@@ -9,7 +9,7 @@ from src.config import (
     MAX_AGE, MAX_INCOME, ALLOWED_STATUSES,
 )
 
-from src.utils import parse_date, save_report, section
+from src.utils import parse_date, save_report, section, current_date, age_in_years
 
 # Show every column when printing (instead of "...")
 pd.set_option("display.max_columns", None)
@@ -103,13 +103,13 @@ def invalid_values(df, today=None):
     Returns a dictionary: check name -> the rows that fail it.
     """
     if today is None:
-        today = pd.Timestamp.today().normalize()
+        today = current_date()
     else:
         today = pd.Timestamp(today)
 
     dob = pd.to_datetime(df["date_of_birth"].apply(parse_date))
     created = pd.to_datetime(df["created_date"].apply(parse_date))
-    age = (today - dob).dt.days / 365.25
+    age = age_in_years(dob, today)
 
     # check name -> (column to show, True/False for each row)
     checks = {

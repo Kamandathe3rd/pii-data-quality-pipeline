@@ -30,3 +30,13 @@ def save_report(text, filename, output_dir=OUTPUT_DIR):
 def section(title):
     """Return a title with a line of '=' under it, for text reports."""
     return f"\n\n{title}\n{'=' * len(title)}"
+
+
+def current_date():
+    """Today's date at midnight, so comparisons ignore the time of day."""
+    return pd.Timestamp.today().normalize()
+
+
+def age_in_years(birth_dates, on_date):
+    """Age in years on a given date (365.25 days per year allows for leap years)."""
+    return (on_date - birth_dates).dt.days / 365.25

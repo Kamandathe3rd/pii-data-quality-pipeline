@@ -1,0 +1,239 @@
+VALIDATION RESULTS (Pandera)
+Source file: customers_raw.csv
+Generated:   2026-12-02 19:31:12
+RESULT: FAIL
+Note: PII values are shown as shapes (9 = digit, A = letter).
+
+
+1. SUMMARY
+==========
+Rows checked:                 220
+Rows passing every rule:      140 (63.6%)
+Rows failing at least 1 rule: 80
+Total failures:               96
+Rules broken:                 18
+File-level failures:          0
+
+
+2. RULES CHECKED
+================
+        column                                                                                                                      rules
+   customer_id                                                                              type int64; required; unique; greater_than(0)
+    first_name                             type string[python]; required; str_length(2, 50); str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')
+     last_name                             type string[python]; required; str_length(2, 50); str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')
+         email                         type string[python]; may be empty; str_matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')
+         phone                                                      type string[python]; may be empty; str_matches('^\d{3}-\d{3}-\d{4}$')
+ date_of_birth         type string[python]; required; str_matches('^\d{4}-\d{2}-\d{2}$'); must be a real calendar date; age must be 0-150
+       address                                                                         type string[python]; required; str_length(10, 200)
+        income                                   type float64; may be empty; greater_than_or_equal_to(0); less_than_or_equal_to(10000000)
+account_status                                                   type string[python]; required; isin(['active', 'inactive', 'suspended'])
+  created_date type string[python]; required; str_matches('^\d{4}-\d{2}-\d{2}$'); must be a real calendar date; must not be in the future
+
+
+3. FAILURES BY RULE
+===================
+        column                                                           check  failures
+account_status                       isin(['active', 'inactive', 'suspended'])        12
+       address                                                    not_nullable         5
+       address                                             str_length(10, 200)         3
+  created_date                                    must be a real calendar date         4
+  created_date                                       must not be in the future         1
+  created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')         3
+   customer_id                                                field_uniqueness         8
+ date_of_birth                                               age must be 0-150         8
+ date_of_birth                                    must be a real calendar date         8
+ date_of_birth                              str_matches('^\d{4}-\d{2}-\d{2}$')         4
+         email str_matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')         4
+    first_name                                                    not_nullable         4
+    first_name                                               str_length(2, 50)         4
+    first_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')         4
+        income                                     greater_than_or_equal_to(0)         4
+        income                                 less_than_or_equal_to(10000000)         4
+     last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')         8
+         phone                              str_matches('^\d{3}-\d{3}-\d{4}$')         8
+
+
+4. FAILURES BY CUSTOMER (row = position in file, from 0)
+========================================================
+ row  customer_id  failures                        failed_columns
+  30           31         1                           customer_id
+  56           57         1                           customer_id
+  60           61         1                           customer_id
+  63           64         1                           customer_id
+ 132          133         1                             last_name
+ 133          134         1                               address
+ 134          135         2                          created_date
+ 137          138         1                               address
+ 138          139         1                                 phone
+ 139          140         1                                income
+ 141          142         1                         date_of_birth
+ 142          143         1                                income
+ 143          144         1                        account_status
+ 144          145         1                        account_status
+ 145          146         1                                income
+ 146          147         1                            first_name
+ 147          148         1                         date_of_birth
+ 148          149         1                                 email
+ 149          150         2                         date_of_birth
+ 150          151         1                         date_of_birth
+ 151          152         1                         date_of_birth
+ 152          153         1                         date_of_birth
+ 153          154         1                         date_of_birth
+ 154          155         1                                 email
+ 155          156         1                            first_name
+ 156          157         2                         date_of_birth
+ 157          158         3 account_status, first_name, last_name
+ 158          159         1                        account_status
+ 159          160         1                            first_name
+ 160          161         1                        account_status
+ 161          162         1                            first_name
+ 162          163         1                                 phone
+ 163          164         1                            first_name
+ 164           61         1                           customer_id
+ 165          166         1                                income
+ 166          167         1                        account_status
+ 167          168         1                               address
+ 168           57         1                           customer_id
+ 169          170         1                               address
+ 170          171         1                               address
+ 171          172         1                          created_date
+ 172          173         1                            first_name
+ 173          174         1                               address
+ 174          175         1                        account_status
+ 175          176         1                         date_of_birth
+ 176          177         2                 address, created_date
+ 177          178         1                             last_name
+ 179          180         2                         date_of_birth
+ 181          182         1                         date_of_birth
+ 182          183         2                         date_of_birth
+ 184          185         1                            first_name
+ 185          186         3 account_status, first_name, last_name
+ 186          187         1                         date_of_birth
+ 187          188         1                               address
+ 188          189         1                         date_of_birth
+ 189          190         1                        account_status
+ 192          193         3 account_status, first_name, last_name
+ 193          194         1                                income
+ 194          195         1                                 phone
+ 195          196         1                             last_name
+ 196          197         1                                 phone
+ 197          198         1                                 phone
+ 198          199         1                                income
+ 199          200         1                                income
+ 200           31         1                           customer_id
+ 201           64         1                           customer_id
+ 203          204         1                         date_of_birth
+ 204          205         1                        account_status
+ 205          206         1                         date_of_birth
+ 206          207         1                                 phone
+ 207          208         1                                 email
+ 208          209         1                                 email
+ 209          210         1                                 phone
+ 210          211         1                            first_name
+ 211          212         2                          created_date
+ 214          215         1                                 phone
+ 215          216         2                          created_date
+ 216          217         3 account_status, first_name, last_name
+ 217          218         1                                income
+ 218          219         1                             last_name
+
+
+5. FAILURE DETAIL
+=================
+ customer_id         column                                                           check                                                        value
+          31    customer_id                                                field_uniqueness                                                           31
+          31    customer_id                                                field_uniqueness                                                           31
+          57    customer_id                                                field_uniqueness                                                           57
+          57    customer_id                                                field_uniqueness                                                           57
+          61    customer_id                                                field_uniqueness                                                           61
+          61    customer_id                                                field_uniqueness                                                           61
+          64    customer_id                                                field_uniqueness                                                           64
+          64    customer_id                                                field_uniqueness                                                           64
+         133      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      A'AA99A
+         134        address                                             str_length(10, 200)                                                       9 A AA
+         135   created_date                                    must be a real calendar date                                                   13/40/2026
+         135   created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   13/40/2026
+         138        address                                                    not_nullable                                                    <missing>
+         139          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                                        99999
+         140         income                                 less_than_or_equal_to(10000000)                                                  99999999.99
+         142  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         143         income                                     greater_than_or_equal_to(0)                                                    -99999.99
+         144 account_status                       isin(['active', 'inactive', 'suspended'])                                                    SUSPENDED
+         145 account_status                       isin(['active', 'inactive', 'suspended'])                                                       closed
+         146         income                                     greater_than_or_equal_to(0)                                                     -99999.9
+         147     first_name                                               str_length(2, 50) AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+         148  date_of_birth                                    must be a real calendar date                                                   9999-99-99
+         149          email str_matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')                                              AAAAAAA.AAAAAA@
+         150  date_of_birth                                    must be a real calendar date                                               AAAAA 99, 9999
+         150  date_of_birth                              str_matches('^\d{4}-\d{2}-\d{2}$')                                               AAAAA 99, 9999
+         151  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         152  date_of_birth                                    must be a real calendar date                                                   9999-99-99
+         153  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         154  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         155          email str_matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')                                                @AAAAAAAA.AAA
+         156     first_name                                                    not_nullable                                                    <missing>
+         157  date_of_birth                                    must be a real calendar date                                            AAAAAAAA 99, 9999
+         157  date_of_birth                              str_matches('^\d{4}-\d{2}-\d{2}$')                                            AAAAAAAA 99, 9999
+         158 account_status                       isin(['active', 'inactive', 'suspended'])                                                   suspended 
+         158     first_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                       AAAA  
+         158      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                       AAAAAA
+         159 account_status                       isin(['active', 'inactive', 'suspended'])                                                    SUSPENDED
+         160     first_name                                               str_length(2, 50) AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+         161 account_status                       isin(['active', 'inactive', 'suspended'])                                                       ACTIVE
+         162     first_name                                               str_length(2, 50) AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+         163          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                                 999-AAAA-AAA
+         164     first_name                                               str_length(2, 50) AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+         166         income                                 less_than_or_equal_to(10000000)                                                  99999999.99
+         167 account_status                       isin(['active', 'inactive', 'suspended'])                                                      unknown
+         168        address                                             str_length(10, 200)                                                       9 A AA
+         170        address                                                    not_nullable                                                    <missing>
+         171        address                                                    not_nullable                                                    <missing>
+         172   created_date                                    must be a real calendar date                                                   2026-02-30
+         173     first_name                                                    not_nullable                                                    <missing>
+         174        address                                             str_length(10, 200)                                                       9 A AA
+         175 account_status                       isin(['active', 'inactive', 'suspended'])                                                      unknown
+         176  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         177        address                                                    not_nullable                                                    <missing>
+         177   created_date                                       must not be in the future                                                   2026-12-03
+         178      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                       AAAAA$
+         180  date_of_birth                                    must be a real calendar date                                                   99-99-9999
+         180  date_of_birth                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   99-99-9999
+         182  date_of_birth                                    must be a real calendar date                                                   9999-99-99
+         183  date_of_birth                                    must be a real calendar date                                                   99/99/9999
+         183  date_of_birth                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   99/99/9999
+         185     first_name                                                    not_nullable                                                    <missing>
+         186 account_status                       isin(['active', 'inactive', 'suspended'])                                                    inactive 
+         186     first_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                    AAAAAAA  
+         186      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                        AAAAA
+         187  date_of_birth                                    must be a real calendar date                                                   9999-99-99
+         188        address                                                    not_nullable                                                    <missing>
+         189  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         190 account_status                       isin(['active', 'inactive', 'suspended'])                                                   ACTIVE-ish
+         193 account_status                       isin(['active', 'inactive', 'suspended'])                                                      active 
+         193     first_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      AAAAA  
+         193      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                        AAAAA
+         194         income                                 less_than_or_equal_to(10000000)                                                  99999999.99
+         195          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                                 999.999.9999
+         196      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                       999999
+         197          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                               (999) 999-9999
+         198          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                                 999-AAAA-AAA
+         199         income                                     greater_than_or_equal_to(0)                                                     -9999.99
+         200         income                                     greater_than_or_equal_to(0)                                                     -99999.9
+         204  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         205 account_status                       isin(['active', 'inactive', 'suspended'])                                                    SUSPENDED
+         206  date_of_birth                                               age must be 0-150                                                   9999-99-99
+         207          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                               (999) 999-9999
+         208          email str_matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')                                      AAAAAA AAAA@AAAAAAA.AAA
+         209          email str_matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$')                                                 AAA-AA-AAAAA
+         210          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                              +9-999-999-9999
+         211     first_name                                                    not_nullable                                                    <missing>
+         212   created_date                                    must be a real calendar date                                                   not-a-date
+         212   created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   not-a-date
+         215          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                              999-999-9999999
+         216   created_date                                    must be a real calendar date                                                   13/40/2026
+         216   created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   13/40/2026
+         217 account_status                       isin(['active', 'inactive', 'suspended'])                                                    inactive 
+         217     first_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      AAAAA  
+         217      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      AAAAAAA
+         218         income                                 less_than_or_equal_to(10000000)                                                  99999999.99
+         219      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      A'AA99A
