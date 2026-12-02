@@ -1,6 +1,6 @@
 DATA QUALITY REPORT
 Source file: customers_raw.csv
-Generated:   2026-12-02 15:22:01
+Generated:   2026-12-02 17:03:41
 Rows: 220   Columns: 10
 Missing columns: none
 Unexpected columns: none

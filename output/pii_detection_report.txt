@@ -1,0 +1,95 @@
+PII DETECTION REPORT
+Source file: customers_raw.csv
+Generated:   2026-12-02 17:03:37
+Customers:   220
+OVERALL RISK: HIGH
+Note: values are shown as shapes (9 = digit, A = letter) so this report does not copy PII.
+
+
+1. PII INVENTORY
+================
+                          category sensitivity  values_present  pct_of_rows
+customer_id    Indirect identifier         Low             220       100.00
+first_name                    Name      Medium             216        98.18
+last_name                     Name      Medium             220       100.00
+email                      Contact        High             216        98.18
+phone                      Contact        High             216        98.18
+date_of_birth   Sensitive personal        High             220       100.00
+address         Sensitive personal        High             215        97.73
+income                   Financial        High             216        98.18
+
+PII columns: 8 of 10
+Total PII values: 1739
+
+
+2. EMAIL DETECTION (regex)
+==========================
+Pattern: ^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$
+valid      212
+invalid      4
+missing      4
+
+Invalid emails:
+ customer_id             email_shape
+         149         AAAAAAA.AAAAAA@
+         155           @AAAAAAAA.AAA
+         208 AAAAAA AAAA@AAAAAAA.AAA
+         209            AAA-AA-AAAAA
+
+
+3. PHONE DETECTION (regex)
+==========================
+Standard pattern: ^\d{3}-\d{3}-\d{4}$
+Any-style pattern: ^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$
+standard        208
+missing           4
+invalid           4
+other format      4
+
+Phones not in the standard format:
+ customer_id     phone_shape        label
+         139           99999      invalid
+         163    999-AAAA-AAA      invalid
+         195    999.999.9999 other format
+         197  (999) 999-9999 other format
+         198    999-AAAA-AAA      invalid
+         207  (999) 999-9999 other format
+         210 +9-999-999-9999 other format
+         215 999-999-9999999      invalid
+
+
+4. RE-IDENTIFICATION RISK (PII combinations)
+============================================
+                               combination  customers  pct_of_customers
+ Identity theft kit (name + DOB + address)        211             95.91
+            Phishing target (name + email)        208             94.55
+Scam-call / SIM-swap target (name + phone)        208             94.55
+       Full profile (all PII incl. income)        191             86.82
+
+
+5. RISK ASSESSMENT (score = sensitivity weight x exposure)
+==========================================================
+Weights: Low = 1, Medium = 2, High = 3.  Levels: HIGH >= 2.5, MEDIUM >= 1.5, else LOW
+              sensitivity  usable_values  exposed_pct  risk_score risk_level                                      breach_impact
+date_of_birth        High            220       100.00        3.00       HIGH  Answers security questions; key to identity theft
+income               High            216        98.18        2.95       HIGH       Lets fraudsters target the richest customers
+address              High            215        97.73        2.93       HIGH   Identity theft, mail fraud, physical safety risk
+email                High            212        96.36        2.89       HIGH          Phishing, spam, account takeover attempts
+phone                High            212        96.36        2.89       HIGH      Scam calls, smishing, SIM-swap attacks on 2FA
+last_name          Medium            220       100.00        2.00     MEDIUM         With DOB + address, enables identity theft
+first_name         Medium            216        98.18        1.96     MEDIUM     Makes phishing and scam messages look personal
+customer_id           Low            220       100.00        1.00        LOW   Links all records of one customer across systems
+
+
+6. HIDDEN PII SCAN
+==================
+18 checks run, 0 hidden values found
+Emails that contain the customer's name: 212
+
+
+7. RECOMMENDATIONS
+==================
+- Mask before sharing (HIGH): date_of_birth, income, address, email, phone
+- Mask names too: they turn the HIGH columns into targeted attacks
+- Mask the WHOLE part of the email before '@': it repeats the name
+- Never commit or email the raw file; restrict access to the data team

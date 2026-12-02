@@ -9,7 +9,7 @@ from src.config import (
     MAX_AGE, MAX_INCOME, ALLOWED_STATUSES,
 )
 
-from src.utils import parse_date, save_report
+from src.utils import parse_date, save_report, section
 
 # Show every column when printing (instead of "...")
 pd.set_option("display.max_columns", None)
@@ -22,6 +22,7 @@ TYPE_CHECKS = {
     "numeric": ptypes.is_numeric_dtype,
     "date": ptypes.is_datetime64_any_dtype,
 }
+
 
 def load_raw_data(path=RAW_DATA_PATH):
     """Load the raw customer CSV exactly as it is - no cleaning yet."""
@@ -45,6 +46,7 @@ def missing_value_summary(df):
         "missing_pct": missing_pct,
     })
     return summary.sort_values("missing_pct", ascending=False)
+
 
 def data_type_summary(df):
     """Compare each column's actual dtype with the expected type."""
@@ -81,6 +83,7 @@ def format_issues(df, col, standard):
     is_bad = (patterns != standard) & (patterns != "<missing>")
     return patterns.value_counts(), df.loc[is_bad, ["customer_id", col]]
 
+
 def uniqueness_check(df, col="customer_id"):
     """Check that an ID column is unique and positive."""
     all_copies = df[col].duplicated(keep=False)
@@ -92,6 +95,7 @@ def uniqueness_check(df, col="customer_id"):
         "exact_duplicate_rows": int(df.duplicated().sum()),
         "non_positive_ids": int((df[col] <= 0).sum()),
     }
+
 
 def invalid_values(df, today=None):
     """Find impossible values and business-rule breaks.
@@ -123,6 +127,7 @@ def invalid_values(df, today=None):
         results[name] = df.loc[failed, ["customer_id", col]]
     return results
 
+
 def categorical_check(series, allowed):
     """Sort each value into: valid, fixable (case/spaces) or invalid."""
     tidy = series.str.strip().str.lower()
@@ -138,10 +143,6 @@ def categorical_check(series, allowed):
     summary.loc[is_fixable, "category"] = "fixable"
     summary.loc[is_invalid, "category"] = "invalid"
     return summary.value_counts().sort_index()
-
-def section(title):
-    """Return a title with a line of '=' under it, for the text report."""
-    return f"\n\n{title}\n{'=' * len(title)}"
 
 
 def build_quality_report(df, source_name=RAW_DATA_PATH.name):

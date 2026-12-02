@@ -35,10 +35,10 @@ STANDARD_FORMATS = {
 
 # Date formats we know how to read, tried in this order
 KNOWN_DATE_FORMATS = [
-    "%Y-%m-%d",    # 1992-02-22  (the standard)
-    "%m/%d/%Y",    # 12/18/1995
-    "%d-%m-%Y",    # 21-04-1964
-    "%B %d, %Y",   # March 25, 1972
+    "%Y-%m-%d",  # 1992-02-22  (the standard)
+    "%m/%d/%Y",  # 12/18/1995
+    "%d-%m-%Y",  # 21-04-1964
+    "%B %d, %Y",  # March 25, 1972
 ]
 
 # Business-rule limits from the assignment
@@ -47,3 +47,22 @@ MAX_INCOME = 10_000_000
 
 # The only values allowed in account_status
 ALLOWED_STATUSES = ["active", "inactive", "suspended"]
+
+# PII catalogue: which columns hold personal data, what kind, and how sensitive
+PII_COLUMNS = {
+    "customer_id": {"category": "Indirect identifier", "sensitivity": "Low"},
+    "first_name": {"category": "Name", "sensitivity": "Medium"},
+    "last_name": {"category": "Name", "sensitivity": "Medium"},
+    "email": {"category": "Contact", "sensitivity": "High"},
+    "phone": {"category": "Contact", "sensitivity": "High"},
+    "date_of_birth": {"category": "Sensitive personal", "sensitivity": "High"},
+    "address": {"category": "Sensitive personal", "sensitivity": "High"},
+    "income": {"category": "Financial", "sensitivity": "High"},
+}
+
+# Regex for a valid email: name part @ domain . extension (2+ letters)
+EMAIL_PATTERN = r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$"
+
+# Regex for phones: the standard format, and any recognisable US phone style
+PHONE_STANDARD_PATTERN = r"^\d{3}-\d{3}-\d{4}$"
+PHONE_ANY_PATTERN = r"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$"
