@@ -1,0 +1,30 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# --- IDE (PyCharm / VS Code) ---
+.idea/
+.vscode/
+
+# --- OS files ---
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Secrets ---
+.env
+
+# --- Raw data contains PII: never commit ---
+data/raw/*
+!data/raw/.gitkeep
+
+# --- Runtime logs ---
+logs/
+*.log
+
+# --- Backups / scratch ---
+*.bak
+*.tmp
+scratch/
