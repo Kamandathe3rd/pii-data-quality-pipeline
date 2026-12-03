@@ -1,0 +1,40 @@
+PIPELINE EXECUTION REPORT
+Status:   SUCCESS
+Started:  2026-12-03 12:39:56
+Finished: 2026-12-03 12:39:57
+Duration: 0.55 seconds
+Input:    customers_raw.csv
+Versions: Python 3.14.8, pandas 3.1.2, pandera 0.36.0
+
+
+1. STEPS
+========
+                    step status  seconds                                      details
+        1. Load raw data     OK     0.00                         220 rows, 10 columns
+ 2. Profile data quality     OK     0.04              data_quality_report.txt written
+           3. Detect PII     OK     0.03             pii_detection_report.txt written
+    4. Validate raw data     OK     0.13               validation_results.txt written
+  5. Clean + re-validate     OK     0.31 pass rate 63.6% -> 81.8%, 104 changes logged
+6. Mask PII + leak check     OK     0.04        0 leaks, customers_masked.csv written
+
+Steps completed: 6 of 6
+
+
+2. OUTPUT FILES (in output/)
+============================
+                    file  size_kb updated_this_run
+ data_quality_report.txt      5.8              yes
+pii_detection_report.txt      4.2              yes
+  validation_results.txt     23.5              yes
+   customers_cleaned.csv     32.2              yes
+        cleaning_log.txt     14.1              yes
+    customers_masked.csv     24.2              yes
+       masked_sample.txt      4.5              yes
+
+
+3. HOW TO RUN AND MONITOR
+=========================
+Run:       python -m src.pipeline   (from the project folder)
+Log file:  logs/pipeline.log  (every step, with full error tracebacks)
+Exit code: 0 = SUCCESS, 1 = FAILED  (a scheduler can alert on 1)
+On failure: read the FAILED step above, fix the cause, re-run the whole pipeline.

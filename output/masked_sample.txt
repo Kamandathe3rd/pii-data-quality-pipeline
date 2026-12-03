@@ -1,6 +1,6 @@
 MASKED SAMPLE (before / after)
 Source file: customers_cleaned.csv
-Generated:   2026-12-03 11:59:32
+Generated:   2026-12-03 12:39:57
 Rows masked: 220   Total leaks found: 0
 
 

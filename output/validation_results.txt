@@ -1,6 +1,6 @@
 VALIDATION RESULTS (Pandera)
 Source file: customers_raw.csv
-Generated:   2026-12-02 19:31:12
+Generated:   2026-12-03 12:39:56
 RESULT: FAIL
 Note: PII values are shown as shapes (9 = digit, A = letter).
 
@@ -10,8 +10,8 @@ Note: PII values are shown as shapes (9 = digit, A = letter).
 Rows checked:                 220
 Rows passing every rule:      140 (63.6%)
 Rows failing at least 1 rule: 80
-Total failures:               96
-Rules broken:                 18
+Total failures:               95
+Rules broken:                 17
 File-level failures:          0
 
 
@@ -37,7 +37,6 @@ account_status                       isin(['active', 'inactive', 'suspended'])  
        address                                                    not_nullable         5
        address                                             str_length(10, 200)         3
   created_date                                    must be a real calendar date         4
-  created_date                                       must not be in the future         1
   created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')         3
    customer_id                                                field_uniqueness         8
  date_of_birth                                               age must be 0-150         8
@@ -101,7 +100,7 @@ account_status                       isin(['active', 'inactive', 'suspended'])  
  173          174         1                               address
  174          175         1                        account_status
  175          176         1                         date_of_birth
- 176          177         2                 address, created_date
+ 176          177         1                               address
  177          178         1                             last_name
  179          180         2                         date_of_birth
  181          182         1                         date_of_birth
@@ -194,7 +193,6 @@ account_status                       isin(['active', 'inactive', 'suspended'])  
          175 account_status                       isin(['active', 'inactive', 'suspended'])                                                      unknown
          176  date_of_birth                                               age must be 0-150                                                   9999-99-99
          177        address                                                    not_nullable                                                    <missing>
-         177   created_date                                       must not be in the future                                                   2026-12-03
          178      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                       AAAAA$
          180  date_of_birth                                    must be a real calendar date                                                   99-99-9999
          180  date_of_birth                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   99-99-9999
@@ -230,8 +228,8 @@ account_status                       isin(['active', 'inactive', 'suspended'])  
          212   created_date                                    must be a real calendar date                                                   not-a-date
          212   created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   not-a-date
          215          phone                              str_matches('^\d{3}-\d{3}-\d{4}$')                                              999-999-9999999
-         216   created_date                                    must be a real calendar date                                                   13/40/2026
          216   created_date                              str_matches('^\d{4}-\d{2}-\d{2}$')                                                   13/40/2026
+         216   created_date                                    must be a real calendar date                                                   13/40/2026
          217 account_status                       isin(['active', 'inactive', 'suspended'])                                                    inactive 
          217     first_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      AAAAA  
          217      last_name                    str_matches('^[A-Za-z]+(?:['-][A-Za-z]+)*$')                                                      AAAAAAA

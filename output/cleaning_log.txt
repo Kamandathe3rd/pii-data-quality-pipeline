@@ -1,6 +1,6 @@
 CLEANING LOG
 Source file: customers_raw.csv
-Generated:   2026-12-03 11:24:35
+Generated:   2026-12-03 12:39:56
 Rows in: 220   Rows out: 220   Rows deleted: 0
 Note: this log records actions only, never the old or new PII values.
 

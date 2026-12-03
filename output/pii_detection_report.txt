@@ -1,6 +1,6 @@
 PII DETECTION REPORT
 Source file: customers_raw.csv
-Generated:   2026-12-02 17:03:37
+Generated:   2026-12-03 12:39:56
 Customers:   220
 OVERALL RISK: HIGH
 Note: values are shown as shapes (9 = digit, A = letter) so this report does not copy PII.
