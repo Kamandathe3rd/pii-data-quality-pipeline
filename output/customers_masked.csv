@@ -1,0 +1,221 @@
+customer_id,first_name,last_name,email,phone,date_of_birth,address,income,account_status,created_date,dq_flags
+1,L***,S***,l***@example.net,***-***-3286,1992-**-**,[MASKED ADDRESS],100k-150k,active,2016-04-08,
+2,A***,M***,a***@example.com,***-***-9928,1971-**-**,[MASKED ADDRESS],150k-200k,active,2026-07-11,
+3,S***,J***,s***@example.org,***-***-2674,1950-**-**,[MASKED ADDRESS],50k-100k,active,2026-08-18,
+4,L***,R***,l***@mail.example.com,***-***-5803,1998-**-**,[MASKED ADDRESS],150k-200k,active,2025-04-25,
+5,C***,W***,c***@example.org,***-***-5554,1974-**-**,[MASKED ADDRESS],100k-150k,suspended,2019-12-22,
+6,J***,M***,j***@example.org,***-***-5010,1955-**-**,[MASKED ADDRESS],150k-200k,active,2018-01-26,
+7,D***,G***,d***@example.net,***-***-6155,1958-**-**,[MASKED ADDRESS],50k-100k,active,2026-09-18,
+8,T***,W***,t***@mail.example.com,***-***-6930,1959-**-**,[MASKED ADDRESS],200k-250k,active,2025-03-26,
+9,M***,M***,m***@example.com,***-***-8668,1978-**-**,[MASKED ADDRESS],150k-200k,suspended,2020-02-10,
+10,M***,G***,m***@mail.example.com,***-***-5315,1977-**-**,[MASKED ADDRESS],150k-200k,active,2020-03-18,
+11,K***,R***,k***@example.com,***-***-9005,1946-**-**,[MASKED ADDRESS],50k-100k,suspended,2016-02-24,
+12,A***,C***,a***@example.com,***-***-3060,1953-**-**,[MASKED ADDRESS],100k-150k,suspended,2021-04-18,
+13,R***,T***,r***@example.net,***-***-7118,1973-**-**,[MASKED ADDRESS],0k-50k,active,2024-09-08,
+14,D***,D***,d***@example.com,***-***-1964,1959-**-**,[MASKED ADDRESS],50k-100k,suspended,2022-04-18,
+15,W***,W***,w***@mail.example.com,***-***-7669,1957-**-**,[MASKED ADDRESS],100k-150k,suspended,2015-11-21,
+16,M***,J***,m***@mail.example.com,***-***-2790,1960-**-**,[MASKED ADDRESS],100k-150k,inactive,2022-04-28,
+17,J***,A***,j***@example.com,***-***-9856,1998-**-**,[MASKED ADDRESS],100k-150k,active,2021-01-06,
+18,A***,S***,a***@mail.example.com,***-***-5673,1972-**-**,[MASKED ADDRESS],50k-100k,active,2015-10-24,
+19,K***,J***,k***@example.net,***-***-8811,1977-**-**,[MASKED ADDRESS],200k-250k,active,2024-02-22,
+20,J***,G***,j***@example.com,***-***-1651,1984-**-**,[MASKED ADDRESS],50k-100k,inactive,2018-11-23,
+21,D***,D***,d***@example.net,***-***-5915,1974-**-**,[MASKED ADDRESS],150k-200k,suspended,2016-02-18,
+22,S***,T***,s***@example.net,***-***-2127,2001-**-**,[MASKED ADDRESS],200k-250k,suspended,2019-10-26,
+23,K***,S***,k***@example.net,***-***-3200,1961-**-**,[MASKED ADDRESS],50k-100k,active,2026-06-07,
+24,T***,T***,t***@mail.example.com,***-***-2512,1985-**-**,[MASKED ADDRESS],50k-100k,active,2025-05-06,
+25,P***,M***,p***@mail.example.com,***-***-2832,1949-**-**,[MASKED ADDRESS],150k-200k,active,2021-03-02,
+26,K***,L***,k***@example.com,***-***-5088,1987-**-**,[MASKED ADDRESS],150k-200k,active,2017-03-14,
+27,M***,G***,m***@example.net,***-***-5065,1962-**-**,[MASKED ADDRESS],200k-250k,active,2018-08-12,
+28,K***,C***,k***@example.org,***-***-4164,1970-**-**,[MASKED ADDRESS],150k-200k,inactive,2025-09-11,
+29,M***,B***,m***@example.net,***-***-5349,1947-**-**,[MASKED ADDRESS],100k-150k,suspended,2016-07-19,
+30,R***,R***,r***@example.com,***-***-1027,1978-**-**,[MASKED ADDRESS],0k-50k,suspended,2020-10-11,
+31,L***,W***,l***@example.net,***-***-7691,1965-**-**,[MASKED ADDRESS],50k-100k,suspended,2021-11-24,
+32,B***,M***,b***@example.net,***-***-1006,1964-**-**,[MASKED ADDRESS],150k-200k,inactive,2022-08-22,
+33,S***,T***,s***@mail.example.com,***-***-2389,1963-**-**,[MASKED ADDRESS],150k-200k,active,2018-03-01,
+34,R***,D***,r***@mail.example.com,***-***-2193,1974-**-**,[MASKED ADDRESS],100k-150k,active,2017-11-23,
+35,J***,L***,j***@example.com,***-***-3881,1996-**-**,[MASKED ADDRESS],50k-100k,active,2022-03-26,
+36,S***,P***,s***@example.net,***-***-9270,1972-**-**,[MASKED ADDRESS],50k-100k,active,2025-05-25,
+37,K***,T***,k***@example.org,***-***-2269,1990-**-**,[MASKED ADDRESS],200k-250k,active,2017-03-08,
+38,A***,T***,a***@example.org,***-***-2052,1971-**-**,[MASKED ADDRESS],0k-50k,inactive,2021-10-23,
+39,M***,R***,m***@mail.example.com,***-***-6763,1964-**-**,[MASKED ADDRESS],150k-200k,active,2022-04-09,
+40,M***,T***,m***@example.com,***-***-7624,1991-**-**,[MASKED ADDRESS],100k-150k,inactive,2024-10-22,
+41,M***,W***,m***@mail.example.com,***-***-3977,1948-**-**,[MASKED ADDRESS],50k-100k,inactive,2019-07-09,
+42,J***,T***,j***@example.com,***-***-1853,1967-**-**,[MASKED ADDRESS],200k-250k,active,2015-10-05,
+43,J***,J***,j***@mail.example.com,***-***-4571,1974-**-**,[MASKED ADDRESS],150k-200k,suspended,2026-02-25,
+44,D***,M***,d***@example.com,***-***-6111,1981-**-**,[MASKED ADDRESS],150k-200k,suspended,2018-02-23,
+45,K***,R***,k***@example.com,***-***-6688,1979-**-**,[MASKED ADDRESS],150k-200k,active,2021-08-04,
+46,M***,L***,m***@mail.example.com,***-***-8135,1956-**-**,[MASKED ADDRESS],150k-200k,inactive,2021-12-19,
+47,S***,H***,s***@example.org,***-***-8385,1960-**-**,[MASKED ADDRESS],100k-150k,inactive,2017-08-07,
+48,M***,S***,m***@example.net,***-***-5526,1980-**-**,[MASKED ADDRESS],150k-200k,inactive,2023-04-23,
+49,S***,L***,s***@mail.example.com,***-***-2524,1963-**-**,[MASKED ADDRESS],100k-150k,suspended,2023-06-14,
+50,E***,H***,e***@example.net,***-***-5438,1964-**-**,[MASKED ADDRESS],50k-100k,suspended,2026-03-07,
+51,S***,W***,s***@mail.example.com,***-***-9595,1983-**-**,[MASKED ADDRESS],100k-150k,inactive,2015-12-18,
+52,W***,R***,w***@example.com,***-***-5786,1989-**-**,[MASKED ADDRESS],100k-150k,inactive,2022-08-11,
+53,B***,J***,b***@example.net,***-***-2070,1970-**-**,[MASKED ADDRESS],50k-100k,suspended,2019-02-08,
+54,L***,M***,l***@mail.example.com,***-***-4697,1994-**-**,[MASKED ADDRESS],200k-250k,inactive,2019-10-20,
+55,P***,M***,p***@example.com,***-***-4457,1961-**-**,[MASKED ADDRESS],100k-150k,active,2015-07-15,
+56,K***,T***,k***@example.net,***-***-5720,1990-**-**,[MASKED ADDRESS],200k-250k,suspended,2024-11-26,
+57,R***,W***,r***@example.com,***-***-3441,2003-**-**,[MASKED ADDRESS],50k-100k,inactive,2024-12-27,
+58,J***,R***,j***@example.net,***-***-8679,1989-**-**,[MASKED ADDRESS],100k-150k,inactive,2016-10-02,
+59,M***,W***,m***@example.net,***-***-1423,1950-**-**,[MASKED ADDRESS],200k-250k,suspended,2019-10-02,
+60,B***,T***,b***@mail.example.com,***-***-8141,1985-**-**,[MASKED ADDRESS],50k-100k,suspended,2016-03-11,
+61,M***,T***,m***@mail.example.com,***-***-7561,1997-**-**,[MASKED ADDRESS],50k-100k,active,2021-09-27,
+62,J***,P***,j***@mail.example.com,***-***-4073,1978-**-**,[MASKED ADDRESS],50k-100k,suspended,2017-05-15,
+63,A***,B***,a***@example.com,***-***-4920,1990-**-**,[MASKED ADDRESS],100k-150k,active,2016-08-04,
+64,E***,T***,e***@example.net,***-***-5479,1971-**-**,[MASKED ADDRESS],50k-100k,active,2024-09-24,
+65,W***,R***,w***@example.com,***-***-6568,2004-**-**,[MASKED ADDRESS],200k-250k,suspended,2025-08-28,
+66,E***,A***,e***@mail.example.com,***-***-9903,1969-**-**,[MASKED ADDRESS],100k-150k,inactive,2015-06-24,
+67,S***,T***,s***@mail.example.com,***-***-3492,1976-**-**,[MASKED ADDRESS],200k-250k,inactive,2016-09-15,
+68,J***,W***,j***@example.org,***-***-3529,1949-**-**,[MASKED ADDRESS],150k-200k,suspended,2016-06-28,
+69,K***,G***,k***@example.net,***-***-8994,2000-**-**,[MASKED ADDRESS],200k-250k,suspended,2016-07-04,
+70,M***,A***,m***@example.org,***-***-1474,1947-**-**,[MASKED ADDRESS],100k-150k,active,2018-09-14,
+71,J***,P***,j***@example.org,***-***-2293,1984-**-**,[MASKED ADDRESS],50k-100k,inactive,2025-05-15,
+72,T***,P***,t***@example.com,***-***-9955,1955-**-**,[MASKED ADDRESS],150k-200k,inactive,2026-05-15,
+73,K***,M***,k***@mail.example.com,***-***-4886,1969-**-**,[MASKED ADDRESS],0k-50k,suspended,2021-05-01,
+74,J***,R***,j***@example.com,***-***-9138,1998-**-**,[MASKED ADDRESS],50k-100k,active,2024-05-22,
+75,W***,L***,w***@example.com,***-***-1645,1964-**-**,[MASKED ADDRESS],0k-50k,inactive,2020-12-14,
+76,B***,M***,b***@example.org,***-***-9697,1977-**-**,[MASKED ADDRESS],200k-250k,inactive,2026-06-26,
+77,L***,A***,l***@example.com,***-***-4696,2000-**-**,[MASKED ADDRESS],0k-50k,inactive,2015-05-18,
+78,L***,A***,l***@example.net,***-***-5295,1982-**-**,[MASKED ADDRESS],100k-150k,suspended,2023-06-20,
+79,J***,L***,j***@example.com,***-***-5951,1986-**-**,[MASKED ADDRESS],50k-100k,inactive,2016-02-08,
+80,K***,J***,k***@mail.example.com,***-***-9850,1971-**-**,[MASKED ADDRESS],200k-250k,suspended,2021-05-02,
+81,L***,M***,l***@mail.example.com,***-***-6942,1951-**-**,[MASKED ADDRESS],100k-150k,active,2016-08-03,
+82,S***,L***,s***@example.com,***-***-4990,1953-**-**,[MASKED ADDRESS],150k-200k,active,2020-03-26,
+83,K***,S***,k***@example.net,***-***-9850,1961-**-**,[MASKED ADDRESS],100k-150k,active,2024-06-01,
+84,B***,R***,b***@example.com,***-***-7897,1978-**-**,[MASKED ADDRESS],150k-200k,suspended,2024-02-15,
+85,A***,D***,a***@example.com,***-***-9543,1964-**-**,[MASKED ADDRESS],200k-250k,inactive,2025-02-16,
+86,P***,W***,p***@example.com,***-***-3430,1949-**-**,[MASKED ADDRESS],100k-150k,suspended,2023-05-15,
+87,A***,M***,a***@mail.example.com,***-***-2874,1999-**-**,[MASKED ADDRESS],100k-150k,active,2021-06-27,
+88,S***,G***,s***@mail.example.com,***-***-6120,1972-**-**,[MASKED ADDRESS],150k-200k,inactive,2016-02-27,
+89,J***,W***,j***@mail.example.com,***-***-7105,1996-**-**,[MASKED ADDRESS],100k-150k,suspended,2016-07-12,
+90,M***,R***,m***@example.com,***-***-6119,1967-**-**,[MASKED ADDRESS],150k-200k,active,2016-06-28,
+91,E***,L***,e***@example.com,***-***-4705,1996-**-**,[MASKED ADDRESS],150k-200k,suspended,2015-10-22,
+92,S***,S***,s***@example.org,***-***-6062,2003-**-**,[MASKED ADDRESS],100k-150k,inactive,2016-03-24,
+93,M***,W***,m***@example.org,***-***-8432,1966-**-**,[MASKED ADDRESS],150k-200k,active,2017-03-25,
+94,M***,J***,m***@example.com,***-***-7947,1976-**-**,[MASKED ADDRESS],150k-200k,active,2020-07-04,
+95,C***,P***,c***@mail.example.com,***-***-6053,1947-**-**,[MASKED ADDRESS],50k-100k,active,2017-05-10,
+96,D***,B***,d***@example.com,***-***-8055,1956-**-**,[MASKED ADDRESS],100k-150k,suspended,2020-02-13,
+97,R***,W***,r***@example.com,***-***-6129,1981-**-**,[MASKED ADDRESS],50k-100k,active,2020-03-26,
+98,M***,A***,m***@example.net,***-***-2734,1960-**-**,[MASKED ADDRESS],100k-150k,inactive,2026-06-08,
+99,N***,H***,n***@example.org,***-***-2868,1978-**-**,[MASKED ADDRESS],50k-100k,active,2019-04-06,
+100,K***,J***,k***@example.com,***-***-9095,1974-**-**,[MASKED ADDRESS],150k-200k,suspended,2020-11-11,
+101,E***,A***,e***@example.com,***-***-5961,1995-**-**,[MASKED ADDRESS],0k-50k,inactive,2022-01-02,
+102,L***,C***,l***@example.net,***-***-2479,1984-**-**,[MASKED ADDRESS],100k-150k,suspended,2015-08-26,
+103,J***,L***,j***@example.org,***-***-8792,1977-**-**,[MASKED ADDRESS],200k-250k,active,2023-11-06,
+104,R***,D***,r***@mail.example.com,***-***-9564,1984-**-**,[MASKED ADDRESS],100k-150k,inactive,2025-10-02,
+105,N***,W***,n***@example.net,***-***-7333,1963-**-**,[MASKED ADDRESS],0k-50k,suspended,2017-06-10,
+106,B***,J***,b***@example.com,***-***-7171,1986-**-**,[MASKED ADDRESS],150k-200k,inactive,2023-06-01,
+107,L***,M***,l***@example.org,***-***-8967,1957-**-**,[MASKED ADDRESS],200k-250k,active,2023-09-27,
+108,K***,J***,k***@example.net,***-***-3147,1983-**-**,[MASKED ADDRESS],150k-200k,active,2026-08-02,
+109,M***,L***,m***@example.org,***-***-5668,1993-**-**,[MASKED ADDRESS],50k-100k,inactive,2018-06-22,
+110,J***,A***,j***@mail.example.com,***-***-7256,1977-**-**,[MASKED ADDRESS],50k-100k,inactive,2015-11-16,
+111,L***,M***,l***@example.com,***-***-3042,1963-**-**,[MASKED ADDRESS],200k-250k,active,2021-02-08,
+112,P***,L***,p***@example.net,***-***-1872,1970-**-**,[MASKED ADDRESS],100k-150k,active,2020-02-27,
+113,N***,S***,n***@example.org,***-***-5700,2003-**-**,[MASKED ADDRESS],150k-200k,active,2015-05-07,
+114,E***,M***,e***@mail.example.com,***-***-4893,1964-**-**,[MASKED ADDRESS],100k-150k,active,2022-10-18,
+115,M***,L***,m***@example.org,***-***-5772,1972-**-**,[MASKED ADDRESS],100k-150k,suspended,2025-02-17,
+116,L***,W***,l***@example.com,***-***-1713,1985-**-**,[MASKED ADDRESS],150k-200k,inactive,2018-12-22,
+117,M***,H***,m***@example.net,***-***-6772,1979-**-**,[MASKED ADDRESS],150k-200k,active,2016-12-25,
+118,S***,J***,s***@example.net,***-***-4268,2001-**-**,[MASKED ADDRESS],200k-250k,suspended,2022-05-02,
+119,R***,M***,r***@example.net,***-***-6438,1962-**-**,[MASKED ADDRESS],150k-200k,inactive,2020-03-16,
+120,A***,L***,a***@example.net,***-***-7955,1950-**-**,[MASKED ADDRESS],50k-100k,active,2020-11-10,
+121,K***,A***,k***@mail.example.com,***-***-8272,1967-**-**,[MASKED ADDRESS],50k-100k,active,2016-11-21,
+122,B***,L***,b***@example.org,***-***-8179,1947-**-**,[MASKED ADDRESS],100k-150k,suspended,2015-10-05,
+123,P***,L***,p***@example.net,***-***-2259,1981-**-**,[MASKED ADDRESS],150k-200k,active,2016-01-24,
+124,B***,T***,b***@mail.example.com,***-***-5288,1994-**-**,[MASKED ADDRESS],50k-100k,inactive,2018-02-05,
+125,J***,A***,j***@example.org,***-***-2438,1996-**-**,[MASKED ADDRESS],100k-150k,inactive,2019-03-23,
+126,B***,S***,b***@example.net,***-***-2988,1957-**-**,[MASKED ADDRESS],100k-150k,inactive,2022-09-05,
+127,M***,L***,m***@example.com,***-***-7523,1990-**-**,[MASKED ADDRESS],200k-250k,active,2017-06-21,
+128,J***,A***,j***@mail.example.com,***-***-6644,1953-**-**,[MASKED ADDRESS],100k-150k,active,2016-09-05,
+129,K***,G***,k***@example.org,***-***-4694,1967-**-**,[MASKED ADDRESS],150k-200k,suspended,2019-03-21,
+130,K***,M***,k***@example.com,***-***-3762,1982-**-**,[MASKED ADDRESS],50k-100k,suspended,2015-01-03,
+131,R***,L***,r***@example.net,***-***-7825,1984-**-**,[MASKED ADDRESS],150k-200k,inactive,2022-04-26,
+132,B***,M***,b***@mail.example.com,***-***-1981,1955-**-**,[MASKED ADDRESS],100k-150k,active,2020-12-11,
+133,M***,,m***@example.org,***-***-9437,1980-**-**,[MASKED ADDRESS],50k-100k,active,2017-02-02,last_name: invalid name removed
+134,C***,G***,c***@mail.example.com,***-***-6364,2004-**-**,,100k-150k,suspended,2022-08-10,address: placeholder address removed
+135,A***,S***,a***@example.com,***-***-8491,1960-**-**,[MASKED ADDRESS],50k-100k,suspended,,created_date: impossible date removed
+136,C***,M***,c***@example.com,***-***-3194,2001-**-**,[MASKED ADDRESS],,active,2024-09-07,income: missing in source
+137,L***,M***,l***@example.net,,1973-**-**,[MASKED ADDRESS],100k-150k,inactive,2023-06-25,phone: missing in source
+138,E***,M***,e***@mail.example.com,***-***-1742,1947-**-**,,100k-150k,suspended,2023-03-11,address: missing in source
+139,M***,H***,m***@example.org,,1982-**-**,[MASKED ADDRESS],150k-200k,inactive,2022-01-12,phone: invalid phone removed
+140,N***,P***,n***@example.com,***-***-6040,1995-**-**,[MASKED ADDRESS],,suspended,2024-10-08,income: income out of range removed
+141,P***,J***,p***@mail.example.com,,1954-**-**,[MASKED ADDRESS],50k-100k,inactive,2020-07-05,phone: missing in source
+142,M***,T***,m***@example.org,***-***-8726,,[MASKED ADDRESS],50k-100k,inactive,2025-08-17,date_of_birth: age outside 0-150 removed
+143,A***,H***,a***@example.org,***-***-6608,1979-**-**,[MASKED ADDRESS],,active,2019-09-10,income: income out of range removed
+144,J***,M***,j***@example.net,***-***-9011,1965-**-**,[MASKED ADDRESS],50k-100k,suspended,2023-07-13,
+145,M***,H***,m***@example.org,***-***-5712,1990-**-**,[MASKED ADDRESS],50k-100k,,2019-09-23,account_status: unknown status removed
+146,S***,J***,s***@example.com,***-***-4920,1960-**-**,[MASKED ADDRESS],,inactive,2020-12-16,income: income out of range removed
+147,,P***,m***@example.org,***-***-3587,1971-**-**,[MASKED ADDRESS],50k-100k,suspended,2015-02-21,first_name: invalid name removed
+148,J***,D***,j***@example.com,***-***-3880,,[MASKED ADDRESS],200k-250k,inactive,2015-01-10,date_of_birth: impossible date removed
+149,J***,M***,,***-***-8444,1986-**-**,[MASKED ADDRESS],100k-150k,active,2016-06-06,email: invalid email removed
+150,S***,L***,s***@example.net,***-***-1230,1972-**-**,[MASKED ADDRESS],50k-100k,suspended,2021-07-17,
+151,D***,W***,d***@mail.example.com,***-***-4027,,[MASKED ADDRESS],100k-150k,inactive,2019-06-10,date_of_birth: age outside 0-150 removed
+152,D***,W***,d***@example.com,***-***-6890,,[MASKED ADDRESS],50k-100k,suspended,2023-12-25,date_of_birth: impossible date removed
+153,K***,T***,k***@example.com,***-***-7021,,[MASKED ADDRESS],100k-150k,suspended,2020-07-23,date_of_birth: age outside 0-150 removed
+154,E***,R***,e***@mail.example.com,***-***-4578,,[MASKED ADDRESS],100k-150k,suspended,2020-02-19,date_of_birth: age outside 0-150 removed
+155,L***,J***,,***-***-3455,1955-**-**,[MASKED ADDRESS],150k-200k,suspended,2024-08-03,email: invalid email removed
+156,,A***,a***@example.com,***-***-9409,1971-**-**,[MASKED ADDRESS],150k-200k,inactive,2026-01-13,first_name: missing in source
+157,T***,C***,t***@example.com,***-***-2196,1970-**-**,[MASKED ADDRESS],200k-250k,active,2022-01-10,
+158,M***,G***,m***@example.org,***-***-7887,1968-**-**,[MASKED ADDRESS],150k-200k,suspended,2023-03-21,
+159,M***,B***,m***@example.org,***-***-9664,1953-**-**,[MASKED ADDRESS],100k-150k,suspended,2023-07-18,
+160,,C***,a***@example.org,***-***-6671,1954-**-**,[MASKED ADDRESS],150k-200k,active,2018-04-03,first_name: invalid name removed
+161,M***,M***,m***@example.com,***-***-1797,1960-**-**,[MASKED ADDRESS],100k-150k,active,2017-09-10,
+162,,C***,j***@example.net,***-***-6253,1960-**-**,[MASKED ADDRESS],50k-100k,active,2023-10-24,first_name: invalid name removed
+163,B***,L***,b***@mail.example.com,,1967-**-**,[MASKED ADDRESS],150k-200k,inactive,2017-05-13,phone: invalid phone removed
+164,,H***,b***@mail.example.com,***-***-5927,1999-**-**,[MASKED ADDRESS],100k-150k,inactive,2023-09-05,first_name: invalid name removed
+221,A***,D***,a***@example.net,***-***-2295,2004-**-**,[MASKED ADDRESS],150k-200k,active,2015-05-13,customer_id: duplicate ID 61 reassigned to 221 (confirm with source)
+166,K***,M***,k***@example.com,***-***-4555,1975-**-**,[MASKED ADDRESS],,active,2026-02-24,income: income out of range removed
+167,S***,R***,s***@example.org,***-***-4350,1970-**-**,[MASKED ADDRESS],100k-150k,,2020-05-09,account_status: unknown status removed
+168,L***,T***,l***@mail.example.com,***-***-8692,1993-**-**,,0k-50k,active,2026-03-01,address: placeholder address removed
+222,T***,M***,t***@mail.example.com,***-***-4214,1966-**-**,[MASKED ADDRESS],100k-150k,suspended,2020-05-25,customer_id: duplicate ID 57 reassigned to 222 (confirm with source)
+170,A***,W***,a***@mail.example.com,***-***-6770,1955-**-**,,200k-250k,suspended,2025-01-17,address: missing in source
+171,R***,C***,r***@example.com,***-***-1104,1971-**-**,,0k-50k,suspended,2022-06-02,address: missing in source
+172,M***,L***,m***@mail.example.com,***-***-1257,1945-**-**,[MASKED ADDRESS],100k-150k,inactive,,created_date: impossible date removed
+173,,C***,a***@mail.example.com,***-***-2578,1978-**-**,[MASKED ADDRESS],50k-100k,inactive,2019-07-03,first_name: missing in source
+174,L***,G***,l***@mail.example.com,***-***-4700,1964-**-**,,100k-150k,inactive,2023-08-02,address: placeholder address removed
+175,J***,T***,j***@example.org,***-***-8109,1986-**-**,[MASKED ADDRESS],50k-100k,,2024-08-09,account_status: unknown status removed
+176,R***,R***,r***@example.com,***-***-9897,,[MASKED ADDRESS],200k-250k,suspended,2017-12-27,date_of_birth: age outside 0-150 removed
+177,B***,R***,b***@example.com,***-***-4939,1981-**-**,,150k-200k,active,2026-12-03,address: missing in source
+178,A***,,a***@example.net,***-***-8161,1959-**-**,[MASKED ADDRESS],0k-50k,inactive,2022-08-08,last_name: invalid name removed
+179,M***,M***,m***@mail.example.com,,1950-**-**,[MASKED ADDRESS],50k-100k,inactive,2026-11-05,phone: missing in source
+180,A***,H***,a***@example.net,***-***-1085,1964-**-**,[MASKED ADDRESS],0k-50k,inactive,2022-09-18,
+181,A***,W***,,***-***-6798,1980-**-**,[MASKED ADDRESS],0k-50k,inactive,2021-02-24,email: missing in source
+182,E***,L***,e***@example.org,***-***-3778,,[MASKED ADDRESS],50k-100k,active,2016-03-14,date_of_birth: impossible date removed
+183,S***,W***,s***@example.net,***-***-6916,1995-**-**,[MASKED ADDRESS],50k-100k,active,2017-05-01,
+184,B***,H***,b***@mail.example.com,***-***-6484,1972-**-**,[MASKED ADDRESS],,suspended,2018-08-11,income: missing in source
+185,,G***,b***@example.net,***-***-9044,1981-**-**,[MASKED ADDRESS],100k-150k,suspended,2018-10-18,first_name: missing in source
+186,B***,P***,b***@example.com,***-***-4434,1973-**-**,[MASKED ADDRESS],50k-100k,inactive,2018-05-22,
+187,E***,T***,e***@mail.example.com,***-***-8357,,[MASKED ADDRESS],200k-250k,suspended,2021-09-02,date_of_birth: impossible date removed
+188,L***,T***,l***@example.com,***-***-5067,1987-**-**,,100k-150k,suspended,2025-11-13,address: missing in source
+189,N***,S***,n***@mail.example.com,***-***-2615,,[MASKED ADDRESS],150k-200k,active,2022-06-13,date_of_birth: age outside 0-150 removed
+190,S***,H***,s***@example.org,***-***-8909,1951-**-**,[MASKED ADDRESS],100k-150k,,2022-04-17,account_status: unknown status removed
+191,S***,L***,s***@mail.example.com,,1965-**-**,[MASKED ADDRESS],200k-250k,suspended,2016-11-26,phone: missing in source
+192,D***,R***,,***-***-3623,1966-**-**,[MASKED ADDRESS],150k-200k,active,2025-11-14,email: missing in source
+193,B***,S***,b***@example.org,***-***-8037,1969-**-**,[MASKED ADDRESS],150k-200k,active,2024-02-26,
+194,K***,G***,k***@example.net,***-***-8496,1952-**-**,[MASKED ADDRESS],,suspended,2021-10-04,income: income out of range removed
+195,M***,L***,m***@mail.example.com,***-***-5455,2003-**-**,[MASKED ADDRESS],50k-100k,inactive,2016-03-12,
+196,E***,,e***@mail.example.com,***-***-3258,1981-**-**,[MASKED ADDRESS],150k-200k,suspended,2017-09-06,last_name: invalid name removed
+197,A***,M***,a***@example.org,***-***-5240,1984-**-**,[MASKED ADDRESS],50k-100k,inactive,2023-09-21,
+198,A***,W***,a***@mail.example.com,,1976-**-**,[MASKED ADDRESS],50k-100k,inactive,2018-09-10,phone: invalid phone removed
+199,D***,H***,d***@mail.example.com,***-***-9115,1980-**-**,[MASKED ADDRESS],,inactive,2023-01-25,income: income out of range removed
+200,P***,M***,p***@example.org,***-***-5055,1964-**-**,[MASKED ADDRESS],,active,2018-04-26,income: income out of range removed
+223,D***,T***,d***@example.net,***-***-8015,1955-**-**,[MASKED ADDRESS],100k-150k,suspended,2019-10-18,customer_id: duplicate ID 31 reassigned to 223 (confirm with source)
+224,D***,H***,d***@example.net,***-***-5380,1999-**-**,[MASKED ADDRESS],200k-250k,inactive,2025-03-23,customer_id: duplicate ID 64 reassigned to 224 (confirm with source)
+203,W***,D***,,***-***-5055,1993-**-**,[MASKED ADDRESS],150k-200k,suspended,2021-07-15,email: missing in source
+204,J***,L***,j***@example.com,***-***-5558,,[MASKED ADDRESS],0k-50k,suspended,2016-12-15,date_of_birth: age outside 0-150 removed
+205,M***,R***,m***@example.com,***-***-4568,1972-**-**,[MASKED ADDRESS],50k-100k,suspended,2017-10-28,
+206,A***,S***,a***@example.net,***-***-1793,,[MASKED ADDRESS],200k-250k,active,2022-08-01,date_of_birth: age outside 0-150 removed
+207,M***,M***,m***@example.org,***-***-5341,2000-**-**,[MASKED ADDRESS],100k-150k,suspended,2017-01-13,
+208,K***,W***,,***-***-2494,1990-**-**,[MASKED ADDRESS],50k-100k,active,2023-11-15,email: invalid email removed
+209,J***,S***,,***-***-3165,1975-**-**,[MASKED ADDRESS],0k-50k,inactive,2019-03-13,email: invalid email removed
+210,W***,L***,w***@example.org,***-***-1509,1984-**-**,[MASKED ADDRESS],150k-200k,active,2021-10-22,
+211,,R***,p***@example.org,***-***-3293,1993-**-**,[MASKED ADDRESS],50k-100k,active,2018-05-21,first_name: missing in source
+212,J***,D***,j***@example.net,***-***-5942,1958-**-**,[MASKED ADDRESS],50k-100k,active,,created_date: impossible date removed
+213,L***,D***,,***-***-2163,1978-**-**,[MASKED ADDRESS],200k-250k,suspended,2021-06-18,email: missing in source
+214,B***,H***,b***@mail.example.com,***-***-1273,1982-**-**,[MASKED ADDRESS],,inactive,2023-05-21,income: missing in source
+215,A***,H***,a***@mail.example.com,,1950-**-**,[MASKED ADDRESS],50k-100k,inactive,2016-09-07,phone: invalid phone removed
+216,E***,M***,e***@example.net,***-***-2083,1964-**-**,[MASKED ADDRESS],0k-50k,inactive,,created_date: impossible date removed
+217,K***,J***,k***@example.net,***-***-3877,1952-**-**,[MASKED ADDRESS],100k-150k,inactive,2023-09-26,
+218,T***,G***,t***@example.net,***-***-5403,1991-**-**,[MASKED ADDRESS],,active,2019-12-19,income: income out of range removed
+219,J***,,j***@mail.example.com,***-***-1908,1976-**-**,[MASKED ADDRESS],150k-200k,suspended,2025-12-04,last_name: invalid name removed
+220,J***,W***,j***@example.com,***-***-5006,1947-**-**,[MASKED ADDRESS],,active,2023-12-24,income: missing in source

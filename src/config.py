@@ -75,3 +75,6 @@ PHONE_ANY_PATTERN = r"^(?:\+?1[-.\s]?)?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}$"
 NAME_PATTERN = r"^[A-Za-z]+(?:['-][A-Za-z]+)*$"  # letters; inner ' or - allowed
 NAME_LENGTH = (2, 50)
 ADDRESS_LENGTH = (10, 200)
+
+# The cleaned file written by Part 4 (input to Part 5 masking)
+CLEANED_DATA_PATH = OUTPUT_DIR / "customers_cleaned.csv"

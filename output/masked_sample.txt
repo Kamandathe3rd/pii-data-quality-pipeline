@@ -1,0 +1,86 @@
+MASKED SAMPLE (before / after)
+Source file: customers_cleaned.csv
+Generated:   2026-12-03 11:59:32
+Rows masked: 220   Total leaks found: 0
+
+
+1. MASKING RULES
+================
+       column     function                                                     example
+   first_name    mask_name                                            'John' -> 'J***'
+    last_name    mask_name                                            'John' -> 'J***'
+        email   mask_email                    'john.doe@gmail.com' -> 'j***@gmail.com'
+        phone   mask_phone                            '555-123-4567' -> '***-***-4567'
+date_of_birth     mask_dob                                '1985-03-15' -> '1985-**-**'
+      address mask_address         '12 Main Street, Springfield' -> '[MASKED ADDRESS]'
+       income  mask_income 117447.43 -> '100k-150k' (the exact amount becomes a range)
+
+Not masked: customer_id (needed to join data), account_status,
+created_date, dq_flags (no PII). Empty values stay empty.
+
+
+2. BEFORE / AFTER FOR 5 CUSTOMERS
+=================================
+
+Customer 1:
+                                             before             after
+first_name                                    Linda              L***
+last_name                                     Smith              S***
+email                      linda.smith1@example.net  l***@example.net
+phone                                  450-428-3286      ***-***-3286
+date_of_birth                            1992-02-22        1992-**-**
+address        9035 Oak Avenue, Arlington, VA 22201  [MASKED ADDRESS]
+income                                    117447.43         100k-150k
+
+Customer 197:
+                                             before             after
+first_name                                   Ashley              A***
+last_name                                  Martinez              M***
+email                ashley.martinez197@example.org  a***@example.org
+phone                                  796-800-5240      ***-***-5240
+date_of_birth                            1984-01-28        1984-**-**
+address        5982 Maple Street, Madison, WI 53703  [MASKED ADDRESS]
+income                                     56945.36          50k-100k
+
+Customer 181:
+                                               before             after
+first_name                                     Andrew              A***
+last_name                                      Wilson              W***
+email                                             NaN               NaN
+phone                                    226-291-6798      ***-***-6798
+date_of_birth                              1980-02-20        1980-**-**
+address        9898 Birch Court, Greenville, SC 29601  [MASKED ADDRESS]
+income                                       30616.21            0k-50k
+
+Customer 148:
+                                                  before             after
+first_name                                        Joshua              J***
+last_name                                          Davis              D***
+email                        joshua.davis148@example.com  j***@example.com
+phone                                       379-627-3880      ***-***-3880
+date_of_birth                                        NaN               NaN
+address        6604 Sunset Boulevard, Fairview, TX 75001  [MASKED ADDRESS]
+income                                         226561.05         200k-250k
+
+Customer 137:
+                                             before             after
+first_name                                     Lisa              L***
+last_name                                     Moore              M***
+email                     lisa.moore137@example.net  l***@example.net
+phone                                           NaN               NaN
+date_of_birth                            1973-09-09        1973-**-**
+address        2046 Cedar Lane, Riverside, CA 92501  [MASKED ADDRESS]
+income                                    111507.59         100k-150k
+
+
+3. LEAK CHECK ON ALL ROWS (every count should be 0)
+===================================================
+                                check  leaks
+        real emails (Part 2 detector)      0
+        real phones (Part 2 detector)      0
+emails/phones hidden in other columns      0
+                     full first names      0
+                      full last names      0
+                  full dates of birth      0
+                       real addresses      0
+                        exact incomes      0
