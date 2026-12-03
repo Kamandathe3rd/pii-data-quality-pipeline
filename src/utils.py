@@ -40,3 +40,11 @@ def current_date():
 def age_in_years(birth_dates, on_date):
     """Age in years on a given date (365.25 days per year allows for leap years)."""
     return (on_date - birth_dates).dt.days / 365.25
+
+
+def save_csv(df, filename, output_dir=OUTPUT_DIR):
+    """Write a DataFrame as CSV into the output folder and return its path."""
+    output_dir.mkdir(parents=True, exist_ok=True)
+    path = output_dir / filename
+    df.to_csv(path, index=False)
+    return path

@@ -1,0 +1,185 @@
+CLEANING LOG
+Source file: customers_raw.csv
+Generated:   2026-12-03 11:24:35
+Rows in: 220   Rows out: 220   Rows deleted: 0
+Note: this log records actions only, never the old or new PII values.
+
+
+1. STRATEGY
+===========
+- Fix values that have the right meaning but the wrong format:
+  spaces, name case, email case, phone format, date format, status case.
+- Blank and FLAG values that are wrong or impossible (we never guess or invent).
+- Values missing in the source stay empty and are FLAGGED (no placeholders).
+- Duplicate customer_id: first use kept, repeats get a new unused ID + flag.
+- No rows are deleted. Column dq_flags lists every flagged problem per row.
+
+
+2. VALIDATION BEFORE vs AFTER (same Pandera schema)
+===================================================
+               before  after  change
+rows              220    220       0
+failures           95     40     -55
+rows_failing       80     40     -40
+rows_passing      140    180      40
+pass_rate_pct    63.6   81.8    18.2
+
+
+3. TOTALS
+=========
+Values fixed:   32
+Values flagged: 72
+Rows with at least one flag: 72 of 220
+Rows with no flags:          148
+
+
+4. CHANGES BY TYPE
+==================
+   kind         column                                                  action  rows
+  fixed account_status                                  converted to lowercase     4
+  fixed account_status                                          trimmed spaces     4
+  fixed  date_of_birth                                 converted to YYYY-MM-DD     4
+  fixed     first_name                                 converted to Title Case     4
+  fixed     first_name                                          trimmed spaces     4
+  fixed      last_name                                 converted to Title Case     4
+  fixed      last_name                                          trimmed spaces     4
+  fixed          phone                              normalised to XXX-XXX-XXXX     4
+flagged account_status                                  unknown status removed     4
+flagged        address                                       missing in source     5
+flagged        address                             placeholder address removed     3
+flagged   created_date                                 impossible date removed     4
+flagged    customer_id duplicate ID 31 reassigned to 223 (confirm with source)     1
+flagged    customer_id duplicate ID 57 reassigned to 222 (confirm with source)     1
+flagged    customer_id duplicate ID 61 reassigned to 221 (confirm with source)     1
+flagged    customer_id duplicate ID 64 reassigned to 224 (confirm with source)     1
+flagged  date_of_birth                               age outside 0-150 removed     8
+flagged  date_of_birth                                 impossible date removed     4
+flagged          email                                   invalid email removed     4
+flagged          email                                       missing in source     4
+flagged     first_name                                    invalid name removed     4
+flagged     first_name                                       missing in source     4
+flagged         income                             income out of range removed     8
+flagged         income                                       missing in source     4
+flagged      last_name                                    invalid name removed     4
+flagged          phone                                   invalid phone removed     4
+flagged          phone                                       missing in source     4
+
+
+5. FAILURES REMAINING AFTER CLEANING (all flagged)
+==================================================
+        column        check  failures
+account_status not_nullable         4
+       address not_nullable         8
+  created_date not_nullable         4
+ date_of_birth not_nullable        12
+    first_name not_nullable         8
+     last_name not_nullable         4
+
+
+6. EVERY CHANGE (customer_id = ID in the raw file)
+==================================================
+ row  customer_id         column                                                  action    kind
+ 132          133      last_name                                    invalid name removed flagged
+ 133          134        address                             placeholder address removed flagged
+ 134          135   created_date                                 impossible date removed flagged
+ 135          136         income                                       missing in source flagged
+ 136          137          phone                                       missing in source flagged
+ 137          138        address                                       missing in source flagged
+ 138          139          phone                                   invalid phone removed flagged
+ 139          140         income                             income out of range removed flagged
+ 140          141          phone                                       missing in source flagged
+ 141          142  date_of_birth                               age outside 0-150 removed flagged
+ 142          143         income                             income out of range removed flagged
+ 143          144 account_status                                  converted to lowercase   fixed
+ 143          144     first_name                                 converted to Title Case   fixed
+ 143          144      last_name                                 converted to Title Case   fixed
+ 144          145 account_status                                  unknown status removed flagged
+ 145          146         income                             income out of range removed flagged
+ 146          147     first_name                                    invalid name removed flagged
+ 147          148  date_of_birth                                 impossible date removed flagged
+ 148          149          email                                   invalid email removed flagged
+ 149          150  date_of_birth                                 converted to YYYY-MM-DD   fixed
+ 150          151  date_of_birth                               age outside 0-150 removed flagged
+ 151          152  date_of_birth                                 impossible date removed flagged
+ 152          153  date_of_birth                               age outside 0-150 removed flagged
+ 153          154  date_of_birth                               age outside 0-150 removed flagged
+ 154          155          email                                   invalid email removed flagged
+ 155          156     first_name                                       missing in source flagged
+ 156          157  date_of_birth                                 converted to YYYY-MM-DD   fixed
+ 157          158 account_status                                          trimmed spaces   fixed
+ 157          158     first_name                                          trimmed spaces   fixed
+ 157          158      last_name                                          trimmed spaces   fixed
+ 158          159 account_status                                  converted to lowercase   fixed
+ 158          159     first_name                                 converted to Title Case   fixed
+ 158          159      last_name                                 converted to Title Case   fixed
+ 159          160     first_name                                    invalid name removed flagged
+ 160          161 account_status                                  converted to lowercase   fixed
+ 160          161     first_name                                 converted to Title Case   fixed
+ 160          161      last_name                                 converted to Title Case   fixed
+ 161          162     first_name                                    invalid name removed flagged
+ 162          163          phone                                   invalid phone removed flagged
+ 163          164     first_name                                    invalid name removed flagged
+ 164           61    customer_id duplicate ID 61 reassigned to 221 (confirm with source) flagged
+ 165          166         income                             income out of range removed flagged
+ 166          167 account_status                                  unknown status removed flagged
+ 167          168        address                             placeholder address removed flagged
+ 168           57    customer_id duplicate ID 57 reassigned to 222 (confirm with source) flagged
+ 169          170        address                                       missing in source flagged
+ 170          171        address                                       missing in source flagged
+ 171          172   created_date                                 impossible date removed flagged
+ 172          173     first_name                                       missing in source flagged
+ 173          174        address                             placeholder address removed flagged
+ 174          175 account_status                                  unknown status removed flagged
+ 175          176  date_of_birth                               age outside 0-150 removed flagged
+ 176          177        address                                       missing in source flagged
+ 177          178      last_name                                    invalid name removed flagged
+ 178          179          phone                                       missing in source flagged
+ 179          180  date_of_birth                                 converted to YYYY-MM-DD   fixed
+ 180          181          email                                       missing in source flagged
+ 181          182  date_of_birth                                 impossible date removed flagged
+ 182          183  date_of_birth                                 converted to YYYY-MM-DD   fixed
+ 183          184         income                                       missing in source flagged
+ 184          185     first_name                                       missing in source flagged
+ 185          186 account_status                                          trimmed spaces   fixed
+ 185          186     first_name                                          trimmed spaces   fixed
+ 185          186      last_name                                          trimmed spaces   fixed
+ 186          187  date_of_birth                                 impossible date removed flagged
+ 187          188        address                                       missing in source flagged
+ 188          189  date_of_birth                               age outside 0-150 removed flagged
+ 189          190 account_status                                  unknown status removed flagged
+ 190          191          phone                                       missing in source flagged
+ 191          192          email                                       missing in source flagged
+ 192          193 account_status                                          trimmed spaces   fixed
+ 192          193     first_name                                          trimmed spaces   fixed
+ 192          193      last_name                                          trimmed spaces   fixed
+ 193          194         income                             income out of range removed flagged
+ 194          195          phone                              normalised to XXX-XXX-XXXX   fixed
+ 195          196      last_name                                    invalid name removed flagged
+ 196          197          phone                              normalised to XXX-XXX-XXXX   fixed
+ 197          198          phone                                   invalid phone removed flagged
+ 198          199         income                             income out of range removed flagged
+ 199          200         income                             income out of range removed flagged
+ 200           31    customer_id duplicate ID 31 reassigned to 223 (confirm with source) flagged
+ 201           64    customer_id duplicate ID 64 reassigned to 224 (confirm with source) flagged
+ 202          203          email                                       missing in source flagged
+ 203          204  date_of_birth                               age outside 0-150 removed flagged
+ 204          205 account_status                                  converted to lowercase   fixed
+ 204          205     first_name                                 converted to Title Case   fixed
+ 204          205      last_name                                 converted to Title Case   fixed
+ 205          206  date_of_birth                               age outside 0-150 removed flagged
+ 206          207          phone                              normalised to XXX-XXX-XXXX   fixed
+ 207          208          email                                   invalid email removed flagged
+ 208          209          email                                   invalid email removed flagged
+ 209          210          phone                              normalised to XXX-XXX-XXXX   fixed
+ 210          211     first_name                                       missing in source flagged
+ 211          212   created_date                                 impossible date removed flagged
+ 212          213          email                                       missing in source flagged
+ 213          214         income                                       missing in source flagged
+ 214          215          phone                                   invalid phone removed flagged
+ 215          216   created_date                                 impossible date removed flagged
+ 216          217 account_status                                          trimmed spaces   fixed
+ 216          217     first_name                                          trimmed spaces   fixed
+ 216          217      last_name                                          trimmed spaces   fixed
+ 217          218         income                             income out of range removed flagged
+ 218          219      last_name                                    invalid name removed flagged
+ 219          220         income                                       missing in source flagged
